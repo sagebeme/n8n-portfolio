@@ -19,10 +19,12 @@ const Home = () => {
       <StructuredData />
       <main className="home-page">
         <Hero />
-        <FeaturedProjects />
-        <AboutMe />
-        <WhatIDo />
-        <ContactSection />
+        <div className="container flow">
+          <FeaturedProjects />
+          <WhatIDo />
+          <AboutMe />
+          <ContactSection />
+        </div>
       </main>
     </>
   );
