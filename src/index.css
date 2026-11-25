@@ -1,6 +1,27 @@
 /* Fonts: Bricolage Grotesque for headings, Inter for reading. */
 @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Inter:wght@400;500;600&display=swap');
 
+/* Tailwind, for the shadcn components in src/components/ui. Its utilities sit in CSS layers,
+   so the plain rules in this file still win where both style the same thing. */
+@import 'tailwindcss';
+
+/* This site switches theme with data-theme, not shadcn's .dark class. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* shadcn colour names, pointed at this site's palette. */
+@theme inline {
+  --color-background: var(--canvas);
+  --color-foreground: var(--ink);
+  --color-primary: var(--ink);
+  --color-primary-foreground: var(--canvas);
+  --color-muted: var(--surface-2);
+  --color-muted-foreground: var(--ink-3);
+  --color-card-foreground: var(--ink-2);
+  --color-border: var(--line);
+  --color-input: var(--line);
+  --color-ring: var(--run);
+}
+
 /* The site is drawn like a workflow canvas: a dotted canvas, white nodes joined by grey wires.
    Orange means "running" (the run button, live wires, the item being handled).
    Green means "done" (counts, checks). Yellow is only for the sticky note. */
@@ -48,68 +69,66 @@
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+/* Element defaults sit in Tailwind's base layer (after its reset), so Tailwind classes
+   on a component can still override them. */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
 
-html {
-  scroll-behavior: smooth;
-}
+  body {
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background-color: var(--canvas);
+    /* The canvas dot grid, as in the n8n editor. */
+    background-image: radial-gradient(var(--dot) 1px, transparent 1.2px);
+    background-size: 22px 22px;
+    color: var(--ink);
+    line-height: 1.6;
+  }
 
-body {
-  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  -webkit-font-smoothing: antialiased;
-  background-color: var(--canvas);
-  /* The canvas dot grid, as in the n8n editor. */
-  background-image: radial-gradient(var(--dot) 1px, transparent 1.2px);
-  background-size: 22px 22px;
-  color: var(--ink);
-  line-height: 1.6;
+  h1, h2, h3 {
+    font-family: var(--display);
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+
+  h1 {
+    font-size: clamp(2.75rem, 6vw, 4.75rem);
+    letter-spacing: -0.03em;
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    letter-spacing: -0.02em;
+  }
+
+  h3 {
+    font-size: 1.2rem;
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    color: var(--ink-2);
+  }
+
+  a {
+    color: var(--link);
+    text-underline-offset: 3px;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--run);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
 }
 
 .container {
   max-width: 1180px;
   margin: 0 auto;
   padding: 0 2rem;
-}
-
-h1, h2, h3 {
-  font-family: var(--display);
-  font-weight: 600;
-  line-height: 1.1;
-  color: var(--ink);
-}
-
-h1 {
-  font-size: clamp(2.75rem, 6vw, 4.75rem);
-  letter-spacing: -0.03em;
-}
-
-h2 {
-  font-size: clamp(1.75rem, 3vw, 2.25rem);
-  letter-spacing: -0.02em;
-}
-
-h3 {
-  font-size: 1.2rem;
-  letter-spacing: -0.01em;
-}
-
-p {
-  color: var(--ink-2);
-}
-
-a {
-  color: var(--link);
-  text-underline-offset: 3px;
-}
-
-*:focus-visible {
-  outline: 2px solid var(--run);
-  outline-offset: 3px;
-  border-radius: 4px;
 }
 
 /* Buttons: one shape everywhere. Orange runs something, ink goes somewhere. */
@@ -252,43 +271,6 @@ a {
 
 .port-out {
   right: -7px;
-}
-
-/* Hero */
-.hero-section {
-  padding: 4.5rem 0 3rem;
-}
-
-.hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
-  gap: 3rem;
-  align-items: center;
-}
-
-.hero-lead {
-  margin-top: 1.5rem;
-  font-size: 1.15rem;
-  max-width: 34rem;
-}
-
-.hero-hint {
-  margin-top: 1rem;
-  font: 500 1.05rem var(--display);
-  color: var(--ink);
-}
-
-.hero-hint::before {
-  content: '→ ';
-  color: var(--run);
-}
-
-.hero-actions {
-  margin-top: 2rem;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1.25rem 1.75rem;
 }
 
 /* The playable workflow */
@@ -891,14 +873,6 @@ a {
   text-decoration: none;
 }
 
-/* Tablet */
-@media (max-width: 960px) {
-  .hero-grid {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-  }
-}
-
 /* Phone */
 @media (max-width: 680px) {
   .container,
@@ -909,10 +883,6 @@ a {
 
   .nav-links {
     gap: 1rem;
-  }
-
-  .hero-section {
-    padding-top: 2.5rem;
   }
 
   /* The demo runs top to bottom on a phone. */
