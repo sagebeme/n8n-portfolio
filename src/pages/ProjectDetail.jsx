@@ -2,6 +2,8 @@ import { useParams, Link, Navigate } from 'react-router-dom';
 import { projects } from '../data/projects';
 import SEO from '../components/SEO';
 import StructuredData from '../components/StructuredData';
+import NodeChain from '../components/NodeChain';
+import Icon from '../components/Icon';
 
 const ProjectDetail = () => {
   const { id } = useParams();
@@ -25,7 +27,7 @@ const ProjectDetail = () => {
       <main className="project-detail-page">
       <div className="container">
         <Link to="/projects" className="back-link">
-          ← Back to Projects
+          ← All workflows
         </Link>
         <article className="project-detail">
           <div className="project-header">
@@ -33,6 +35,10 @@ const ProjectDetail = () => {
             <p className="project-description">{project.description}</p>
           </div>
           <div className="project-image-main">
+            <div className="demo-bar">
+              <span>{project.title}</span>
+              <span className="demo-tag">Screenshot from n8n</span>
+            </div>
             <img 
               src={project.image} 
               alt={`${project.title} - ${project.description}`}
@@ -55,18 +61,17 @@ const ProjectDetail = () => {
           </div>
           <div className="project-details-grid">
             <div className="detail-section">
-              <h2>Tech Stack</h2>
-              <div className="tech-stack-list">
-                {project.techStack.map((tech, idx) => (
-                  <span key={idx} className="tech-tag-large">{tech}</span>
-                ))}
-              </div>
+              <h2>Nodes it uses</h2>
+              <NodeChain tools={project.techStack} />
             </div>
             <div className="detail-section">
               <h2>What it does</h2>
               <ul className="outcomes-list">
                 {project.outcomes.map((outcome, idx) => (
-                  <li key={idx}>{outcome}</li>
+                  <li key={idx}>
+                    <Icon name="check" size={18} />
+                    {outcome}
+                  </li>
                 ))}
               </ul>
             </div>

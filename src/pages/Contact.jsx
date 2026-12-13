@@ -21,8 +21,10 @@ const Contact = () => {
             business processes and integrate your systems.
           </p>
         </div>
+        <div className="flow">
+          <ContactSection />
+        </div>
       </div>
-      <ContactSection />
     </main>
     </>
   );

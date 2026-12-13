@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
 import { projects } from '../data/projects';
+import SectionNode from './SectionNode';
 
-// Each service points at the real workflows that show it (by project id).
+// Each service is one branch of a switch, pointing at the real workflows that show it (by project id).
 const services = [
   {
     title: 'AI agents',
@@ -24,33 +25,24 @@ const projectById = (id) => projects.find((project) => project.id === id);
 
 const WhatIDo = () => {
   return (
-    <section id="what-i-do" className="what-i-do-section">
-      <div className="container">
-        <h2>What I build</h2>
-        <p className="section-intro">
-          Three kinds of work, each with real workflows you can open. I work with startups and
-          small businesses that want repetitive work off their plate.
-        </p>
-        <div className="services-list">
-          {services.map((service) => (
-            <div key={service.title} className="service-row">
+    <section id="what-i-do" className="flow-step">
+      <SectionNode icon="split" title="What do you need?" note="Three kinds of work for startups and small businesses. Pick a branch." />
+      <ol className="branches">
+        {services.map((service, idx) => (
+          <li key={service.title} className="branch">
+            <span className="branch-key">{idx}</span>
+            <div>
               <h3>{service.title}</h3>
-              <div>
-                <p>{service.text}</p>
-                <p className="service-examples">
-                  Examples:{' '}
-                  {service.examples.map((id, idx) => (
-                    <span key={id}>
-                      {idx > 0 && ', '}
-                      <Link to={`/projects/${id}`}>{projectById(id).title}</Link>
-                    </span>
-                  ))}
-                </p>
-              </div>
+              <p>{service.text}</p>
+              <p className="branch-examples">
+                {service.examples.map((id) => (
+                  <Link key={id} to={`/projects/${id}`}>{projectById(id).title}</Link>
+                ))}
+              </p>
             </div>
-          ))}
-        </div>
-      </div>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 };

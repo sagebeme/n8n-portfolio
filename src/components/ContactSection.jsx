@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import SectionNode from './SectionNode';
 
 const ContactSection = () => {
   const [formData, setFormData] = useState({
@@ -27,14 +28,11 @@ const ContactSection = () => {
   };
 
   return (
-    <section id="contact" className="contact-section">
-      <div className="container">
-        <h2>Contact Me</h2>
+    <section id="contact" className="flow-step flow-end">
+      <div>
+        <SectionNode icon="send" title="Last step: talk to me" note="Tell me which task eats your week. I'll tell you if it can run on its own." />
         <div className="contact-content">
           <div className="contact-info">
-            <p className="contact-intro">
-              Have a project in mind? Let's discuss how automation can transform your workflow.
-            </p>
             <div className="contact-details">
               <a href="mailto:eudicus5k@gmail.com" className="contact-item">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -132,7 +130,7 @@ const ContactSection = () => {
               ></textarea>
             </div>
             {status && <p className="form-status">{status}</p>}
-            <button type="submit" className="submit-btn">Send Message</button>
+            <button type="submit" className="btn btn-run">Send message</button>
           </form>
         </div>
       </div>
